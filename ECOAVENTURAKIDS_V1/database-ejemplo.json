@@ -1,0 +1,50 @@
+{
+  "players": [
+    {
+      "playerId": "player_demo_001",
+      "name": "Jugador Demo",
+      "createdAt": "2026-04-14T10:00:00.000Z"
+    }
+  ],
+  "sessions": [
+    {
+      "sessionId": "session_1713088800000",
+      "playerId": "player_demo_001",
+      "level": 1,
+      "score": 50,
+      "duration": 180,
+      "correctAnswers": 5,
+      "incorrectAnswers": 0,
+      "timestamp": "2026-04-14T10:00:00.000Z"
+    }
+  ],
+  "progress": [
+    {
+      "playerId": "player_demo_001",
+      "avatar": "lion",
+      "currentLevel": 2,
+      "totalScore": 150,
+      "badges": [
+        "first-steps",
+        "perfect-score"
+      ],
+      "completedLevels": [
+        1
+      ],
+      "tutorialCompleted": true,
+      "stats": {
+        "correctAnswers": 15,
+        "incorrectAnswers": 2,
+        "totalAttempts": 17
+      },
+      "createdAt": "2026-04-14T09:00:00.000Z",
+      "updatedAt": "2026-04-14T10:30:00.000Z"
+    }
+  ],
+  "stats": {
+    "totalPlayers": 1,
+    "totalGames": 1,
+    "totalCorrectAnswers": 15,
+    "totalIncorrectAnswers": 2
+  }
+}
