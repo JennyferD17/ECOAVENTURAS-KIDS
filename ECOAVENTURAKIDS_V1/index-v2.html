@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 EcoAventura Kids v2.0</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .game-container { width: 100%; max-width: 900px; background: white; border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); overflow: hidden; }
+        .game-header { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .game-title { font-size: 28px; font-weight: bold; }
+        .game-controls { display: flex; gap: 10px; }
+        .btn-control { background: rgba(255,255,255,0.2); border: 2px solid white; color: white; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: all 0.3s; }
+        .btn-control:hover { background: rgba(255,255,255,0.4); transform: scale(1.05); }
+        .game-content { display: flex; flex-direction: column; height: 700px; position: relative; }
+        canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+        .screen { position: absolute; width: 100%; height: 100%; display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 10; }
+        .screen.active { display: flex; }
+        .welcome-screen { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; }
+        .welcome-title { font-size: 60px; margin-bottom: 20px; animation: bounce 2s infinite; }
+        .btn-primary { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none; padding: 15px 40px; font-size: 20px; border-radius: 50px; cursor: pointer; font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .btn-primary:hover { transform: scale(1.05); }
+        .narrative-screen { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; text-align: center; }
+        .narrative-emoji { font-size: 100px; margin-bottom: 20px; animation: bounce 2s infinite; }
+        .narrative-text { font-size: 24px; line-height: 1.6; margin-bottom: 30px; }
+        .intro-screen { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; text-align: center; }
+        .avatar-display { font-size: 100px; margin-bottom: 20px; animation: rotate 3s linear infinite; }
+        .level-select { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .level-btn { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 50px; cursor: pointer; font-weight: bold; }
+        .completion-screen { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; text-align: center; }
+        .completion-emoji { font-size: 80px; margin-bottom: 20px; animation: bounce 1s infinite; }
+        .completion-score { font-size: 48px; font-weight: bold; margin: 20px 0; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <div class="game-title">🌍 EcoAventura Kids v2.0</div>
+            <div class="game-controls">
+                <button class="btn-control" onclick="gameController.toggleSound()">🔊 Sonido</button>
+            </div>
+        </div>
+        <div class="game-content">
+            <canvas id="game-canvas"></canvas>
+            <div id="welcome-screen" class="screen welcome-screen active">
+                <div class="welcome-title">🌍 EcoAventura Kids</div>
+                <div style="font-size: 24px; margin-bottom: 30px;">¡Conviértete en Guardián del Planeta!</div>
+                <button class="btn-primary" onclick="gameController.startGame()">¡JUGAR! 🎮</button>
+            </div>
+            <div id="narrative-screen" class="screen narrative-screen">
+                <div class="narrative-emoji" id="narrative-emoji">🌳</div>
+                <div class="narrative-text" id="narrative-text">El parque está contaminado...</div>
+                <button class="btn-primary" onclick="gameController.startSelectedLevel()">¡Estoy Listo! 💪</button>
+            </div>
+            <div id="intro-screen" class="screen intro-screen">
+                <div class="avatar-display" id="avatar-display">🦁</div>
+                <div style="font-size: 32px; margin-bottom: 30px; font-weight: bold;">¿Cuál es tu misión?</div>
+                <div class="level-select">
+                    <button class="level-btn" onclick="gameController.selectLevel(1)">🏞️ Parque Central</button>
+                    <button class="level-btn" onclick="gameController.selectLevel(2)">🏖️ Playa Dorada</button>
+                    <button class="level-btn" onclick="gameController.selectLevel(3)">🌲 Bosque Verde</button>
+                </div>
+            </div>
+            <div id="completion-screen" class="screen completion-screen">
+                <div class="completion-emoji">🎉</div>
+                <div style="font-size: 32px; margin-bottom: 20px; font-weight: bold;">¡Nivel Completado!</div>
+                <div class="completion-score" id="completion-score">0</div>
+                <button class="btn-primary" onclick="gameController.backToLevelSelect()">← Volver</button>
+            </div>
+        </div>
+    </div>
+    <script type="module">
+        import { InteractiveEnvironment, SoundManager } from './game-engine.js';
+        class GameControllerV2 {
+            constructor() {
+                this.environment = null;
+                this.selectedLevel = 1;
+                this.soundManager = new SoundManager();
+            }
+            startGame() {
+                this.soundManager.playNarration('¡Bienvenido a EcoAventura Kids!');
+                this.showScreen('intro-screen');
+            }
+            selectLevel(level) {
+                this.selectedLevel = level;
+                const texts = ['Parque Central', 'Playa Dorada', 'Bosque Verde'];
+                this.soundManager.playNarration('Has elegido ' + texts[level - 1]);
+                this.showScreen('narrative-screen');
+                const emojis = ['🏞️', '🏖️', '🌲'];
+                document.getElementById('narrative-emoji').textContent = emojis[level - 1];
+                document.getElementById('narrative-text').textContent = 'La aventura en el ' + texts[level - 1] + ' comienza...';
+            }
+            startSelectedLevel() {
+                this.showScreen('game-screen');
+                if (this.environment) this.environment = null;
+                this.environment = new InteractiveEnvironment('game-canvas', this.selectedLevel);
+                this.environment.soundManager = this.soundManager;
+                this.startProgressMonitoring();
+            }
+            startProgressMonitoring() {
+                const check = setInterval(() => {
+                    const progress = this.environment.getProgress();
+                    if (progress.isComplete) {
+                        clearInterval(check);
+                        this.completeLevel();
+                    }
+                }, 500);
+            }
+            completeLevel() {
+                this.soundManager.playNarration('¡Felicidades! ¡Completaste el nivel!');
+                setTimeout(() => {
+                    this.showScreen('completion-screen');
+                    document.getElementById('completion-score').textContent = '100 puntos';
+                }, 1000);
+            }
+            backToLevelSelect() {
+                this.showScreen('intro-screen');
+            }
+            showScreen(screenId) {
+                document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+                document.getElementById(screenId).classList.add('active');
+            }
+            toggleSound() {
+                this.soundManager.toggle();
+            }
+        }
+        window.gameController = new GameControllerV2();
+    </script>
+</body>
+</html>
