@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoAventura Kids</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Pantalla de Bienvenida -->
+    <div id="welcome-screen" class="screen active">
+        <div class="animated-bg">
+            <div class="float-emoji earth">🌍</div>
+            <div class="float-emoji recycle">♻️</div>
+            <div class="float-emoji tree">🌳</div>
+            <div class="float-emoji butterfly">🦋</div>
+        </div>
+
+        <button id="stats-btn" class="stats-button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Stats</span>
+        </button>
+
+        <div class="welcome-content">
+            <div class="sparkle-icon">✨</div>
+            <h1 class="title">EcoAventura</h1>
+            <h2 class="subtitle">Kids</h2>
+            <button id="play-btn" class="play-button">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span>¡JUGAR!</span>
+            </button>
+            <p class="tagline">Conviértete en un Guardián del Planeta</p>
+        </div>
+
+        <div class="footer-flowers">
+            <span class="flower">🌺</span>
+            <span class="flower">🌼</span>
+            <span class="flower">🌻</span>
+            <span class="flower">🌸</span>
+            <span class="flower">🌷</span>
+        </div>
+    </div>
+
+    <!-- Selección de Avatar -->
+    <div id="avatar-screen" class="screen">
+        <div class="screen-container">
+            <h2 class="screen-title">Elige tu Guardián</h2>
+            <div class="avatars-grid">
+                <div class="avatar-card" data-avatar="lion">
+                    <div class="avatar-emoji">🦁</div>
+                    <h3 class="avatar-name">León</h3>
+                    <p class="avatar-desc">Valiente y fuerte</p>
+                </div>
+                <div class="avatar-card" data-avatar="turtle">
+                    <div class="avatar-emoji">🐢</div>
+                    <h3 class="avatar-name">Tortuga</h3>
+                    <p class="avatar-desc">Sabia y paciente</p>
+                </div>
+                <div class="avatar-card" data-avatar="hummingbird">
+                    <div class="avatar-emoji">🐦</div>
+                    <h3 class="avatar-name">Colibrí</h3>
+                    <p class="avatar-desc">Rápido y ágil</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animación de Introducción -->
+    <div id="intro-screen" class="screen">
+        <div class="intro-content">
+            <div class="intro-animation">
+                <div class="selected-avatar" id="selected-avatar"></div>
+                <div class="welcome-text">
+                    <h2>¡Bienvenido, Guardián!</h2>
+                    <p>El planeta necesita tu ayuda para mantenerlo limpio y verde</p>
+                </div>
+            </div>
+            <div class="mission-bubbles">
+                <div class="mission-bubble">
+                    <span class="mission-icon">♻️</span>
+                    <p>Aprende a clasificar residuos</p>
+                </div>
+                <div class="mission-bubble">
+                    <span class="mission-icon">🌍</span>
+                    <p>Protege el medio ambiente</p>
+                </div>
+                <div class="mission-bubble">
+                    <span class="mission-icon">⭐</span>
+                    <p>Gana insignias especiales</p>
+                </div>
+            </div>
+            <button id="start-tutorial-btn" class="continue-button">¡Comenzar Tutorial!</button>
+        </div>
+    </div>
+
+    <!-- Tutorial -->
+    <div id="tutorial-screen" class="screen">
+        <div class="tutorial-content">
+            <h2 class="tutorial-title">Aprende a Clasificar</h2>
+            <div class="bins-tutorial">
+                <div class="tutorial-bin">
+                    <div class="bin white-bin"></div>
+                    <h3>BLANCO</h3>
+                    <p>Residuos Aprovechables</p>
+                    <div class="examples">
+                        <span>🥤 Plástico</span>
+                        <span>📦 Cartón</span>
+                        <span>📄 Papel</span>
+                        <span>🍾 Vidrio</span>
+                    </div>
+                </div>
+                <div class="tutorial-bin">
+                    <div class="bin green-bin"></div>
+                    <h3>VERDE</h3>
+                    <p>Residuos Orgánicos</p>
+                    <div class="examples">
+                        <span>🍌 Cáscaras</span>
+                        <span>🍎 Frutas</span>
+                        <span>🥗 Restos de comida</span>
+                    </div>
+                </div>
+                <div class="tutorial-bin">
+                    <div class="bin black-bin"></div>
+                    <h3>NEGRO</h3>
+                    <p>Residuos No Aprovechables</p>
+                    <div class="examples">
+                        <span>🧻 Papel higiénico</span>
+                        <span>🧾 Servilletas sucias</span>
+                    </div>
+                </div>
+            </div>
+            <button id="finish-tutorial-btn" class="continue-button">¡Entendido!</button>
+        </div>
+    </div>
+
+    <!-- Mapa de Misiones -->
+    <div id="missions-screen" class="screen">
+        <div class="missions-container">
+            <h2 class="missions-title">Selecciona tu Misión</h2>
+            <div class="missions-path">
+                <div class="mission-node" data-level="1">
+                    <div class="mission-icon">🌱</div>
+                    <p>Nivel 1</p>
+                    <span class="mission-label">Principiante</span>
+                </div>
+                <div class="mission-node" data-level="2">
+                    <div class="mission-icon">🌳</div>
+                    <p>Nivel 2</p>
+                    <span class="mission-label">Intermedio</span>
+                </div>
+                <div class="mission-node" data-level="3">
+                    <div class="mission-icon">🏆</div>
+                    <p>Nivel 3</p>
+                    <span class="mission-label">Avanzado</span>
+                </div>
+            </div>
+            <div class="score-display">
+                <div class="score-item">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <span id="total-score">0</span> puntos
+                </div>
+                <div class="score-item">
+                    <span>🏅</span>
+                    <span id="total-badges">0</span> insignias
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Escena del Juego -->
+    <div id="game-screen" class="screen">
+        <div class="game-bg">
+            <div class="float-emoji game-recycle">♻️</div>
+            <div class="float-emoji game-earth">🌍</div>
+            <div class="game-decorations">
+                <span class="deco-emoji">🌿</span>
+                <span class="deco-emoji">🍃</span>
+                <span class="deco-emoji">✨</span>
+                <span class="deco-emoji">⭐</span>
+            </div>
+        </div>
+
+        <div class="game-header">
+            <button id="back-to-missions" class="back-button">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Volver
+            </button>
+            <div class="game-info">
+                <div class="info-item">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <span id="current-score">0</span>
+                </div>
+                <div class="info-item">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>
+                    </svg>
+                    <span>Nivel <span id="current-level">1</span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="game-progress"></div>
+        </div>
+        <p class="progress-text"><span id="completed-count">0</span> / <span id="total-count">0</span> completados</p>
+
+        <div class="game-area">
+            <h2 class="game-question">¿Dónde va este residuo?</h2>
+            <p class="game-instruction">Arrastra al contenedor correcto</p>
+
+            <div class="draggable-area">
+                <div id="waste-item" class="waste-item" draggable="true">
+                    <img id="waste-image" src="" alt="Residuo">
+                </div>
+            </div>
+
+            <div class="bins-area">
+                <div class="droppable-bin" data-type="recyclable">
+                    <div class="bin-container white-bin">
+                        <div class="bin-lid"></div>
+                        <div class="bin-body"></div>
+                        <div class="drop-indicator">✓</div>
+                    </div>
+                    <div class="bin-label white-label">BLANCO</div>
+                </div>
+                <div class="droppable-bin" data-type="organic">
+                    <div class="bin-container green-bin">
+                        <div class="bin-lid"></div>
+                        <div class="bin-body"></div>
+                        <div class="drop-indicator">✓</div>
+                    </div>
+                    <div class="bin-label green-label">VERDE</div>
+                </div>
+                <div class="droppable-bin" data-type="non-recyclable">
+                    <div class="bin-container black-bin">
+                        <div class="bin-lid"></div>
+                        <div class="bin-body"></div>
+                        <div class="drop-indicator">✓</div>
+                    </div>
+                    <div class="bin-label black-label">NEGRO</div>
+                </div>
+            </div>
+
+            <p id="hint-text" class="hint-text">💡 ¡Mira el brillo! Este es el correcto</p>
+        </div>
+    </div>
+
+    <!-- Pantalla de Celebración -->
+    <div id="completion-screen" class="screen">
+        <div class="celebration-content">
+            <div class="celebration-emoji">🎉</div>
+            <h1 class="celebration-title">¡Felicitaciones!</h1>
+            <p class="celebration-message">¡Completaste la misión!</p>
+
+            <div class="celebration-stats">
+                <div class="stat">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-value" id="completion-score">0</span>
+                    <span class="stat-label">Puntos Ganados</span>
+                </div>
+            </div>
+
+            <div id="new-badges" class="new-badges"></div>
+
+            <div class="celebration-buttons">
+                <button id="next-level-btn" class="celebration-btn primary">
+                    Siguiente Nivel
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+                <button id="back-to-missions-completion" class="celebration-btn secondary">Volver a Misiones</button>
+            </div>
+        </div>
+
+        <div class="confetti-container" id="confetti"></div>
+    </div>
+
+    <!-- Modal de Estadísticas -->
+    <div id="stats-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Estadísticas del Docente</h2>
+                <button id="close-stats" class="close-button">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-correct">0</div>
+                        <div class="stat-label">Respuestas Correctas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-incorrect">0</div>
+                        <div class="stat-label">Respuestas Incorrectas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-total">0</div>
+                        <div class="stat-label">Total de Intentos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-accuracy">0%</div>
+                        <div class="stat-label">Precisión</div>
+                    </div>
+                </div>
+                <div class="badges-section">
+                    <h3>Insignias Ganadas</h3>
+                    <div id="earned-badges" class="badges-list"></div>
+                </div>
+                <button id="reset-progress-btn" class="reset-button">Reiniciar Progreso</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Overlay -->
+    <div id="feedback-overlay" class="feedback-overlay">
+        <div class="feedback-content">
+            <div id="feedback-emoji" class="feedback-emoji"></div>
+            <p id="feedback-message" class="feedback-message"></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
